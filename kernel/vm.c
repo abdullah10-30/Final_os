@@ -153,11 +153,10 @@ vmprint_walk(pagetable_t pagetable,int level , uint64 va_base)
     uint64 va = va_base +((uint64)i <<PXSHIFT(level));
     uint64 pa = PTE2PA(pte);
 
-    printf("..");
-    for(int d=1;d<3-level;d++)
+    for(int d=0;d<3-level;d++)
       printf(" ..");
     printf("%p: pte %p pa %p\n",(void*)va,(void*)pte,(void*)pa);
-    if(level>0 &&(pte&(PTE_W|PTE_X))==0)
+    if(level>0 &&(pte&(PTE_W|PTE_X|PTE_R))==0)
       vmprint_walk((pagetable_t)pa,level-1,va);
   }
 }
